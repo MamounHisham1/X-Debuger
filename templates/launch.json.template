@@ -1,0 +1,143 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Laravel HTTP Request",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "xdebugSettings": {
+                "max_children": 256,
+                "max_data": 1024,
+                "max_depth": 5
+            }
+        },
+        {
+            "name": "Laravel Artisan Command",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "${workspaceFolder}/artisan",
+                "${command:Args}"
+            ]
+        },
+        {
+            "name": "Laravel Queue Worker",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "artisan",
+                "queue:work",
+                "--once",
+                "--tries=1",
+                "--timeout=300"
+            ]
+        },
+        {
+            "name": "Laravel Queue Worker (Continuous)",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "artisan",
+                "queue:work",
+                "--tries=3",
+                "--timeout=300",
+                "--sleep=3"
+            ]
+        },
+        {
+            "name": "Laravel Tests (Pest)",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "${workspaceFolder}/vendor/bin/pest",
+                "--filter",
+                "${selectedText}"
+            ]
+        },
+        {
+            "name": "Laravel Run Current Test",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "vendor/bin/pest",
+                "${relativeFile}"
+            ]
+        },
+        {
+            "name": "Laravel Run All Tests",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "vendor/bin/pest"
+            ]
+        },
+        {
+            "name": "Laravel Dusk Browser Test",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            },
+            "runtimeArgs": [
+                "artisan",
+                "dusk",
+                "${filter}"
+            ],
+            "env": {
+                "APP_URL": "http://localhost:8000"
+            }
+        },
+        {
+            "name": "Listen for Xdebug",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "${workspaceFolder}": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "Xdebug: Listen on Docker",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "/var/www/html": "${workspaceFolder}"
+            },
+            "xdebugSettings": {
+                "max_children": 256,
+                "max_data": 1024,
+                "max_depth": 5
+            }
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+; Xdebug Configuration Template for Laravel
+; Copy this to your php.ini or create a new xdebug.ini file
+; Location: Check with `php --ini`
+
+[xdebug]
+; Enable Xdebug extension (path may vary)
+zend_extension=xdebug.so
+
+; Xdebug modes (comma-separated):
+;   debug   - Step debugging
+;   develop - Development aids (stack traces, errors)
+;   coverage- Code coverage (for PHPUnit/Pest)
+;   gcstats - Garbage collection statistics
+;   profile - Profiling (cachegrind files)
+;   trace   - Function tracing
+xdebug.mode=debug,develop
+
+; Start debugging automatically with every request
+; Options: yes, no, trigger
+xdebug.start_with_request=yes
+
+; Connection settings for Xdebug 3.x
+xdebug.client_host=127.0.0.1
+xdebug.client_port=9003
+
+; IDE key for VS Code (optional, but recommended)
+xdebug.idekey=VSCODE
+
+; Logging (for troubleshooting connection issues)
+xdebug.log=/tmp/xdebug.log
+xdebug.log_level=0
+
+; Variable display limits
+xdebug.var_display_max_children=256
+xdebug.var_display_max_data=1024
+xdebug.var_display_max_depth=5
+
+; Maximum string length displayed
+xdebug.var_display_max_strlen=2048
+
+; Trigger value (when start_with_request=trigger)
+; Use XDEBUG_TRIGGER or XDEBUG_SESSION in GET/POST/COOKIE
+xdebug.trigger_value=12345
+
+; Profiling settings (when mode includes 'profile')
+xdebug.profiler_output_dir=/tmp/xdebug-profiler
+xdebug.profiler_output_name=cachegrind.%s.%t
+
+; Trace settings (when mode includes 'trace')
+xdebug.trace_output_dir=/tmp/xdebug-traces
+xdebug.trace_output_name=trace.%s.%t
+xdebug.trace_format=1
+
+; Coverage settings (when mode includes 'coverage')
+; Disable coverage for better performance if not using PHPUnit/Pest
+xdebug.start_with_request=no
+xdebug.mode=debug,develop
+
+; ===== NOTES =====
+
+; For Xdebug 2.x (older versions), use these settings instead:
+; xdebug.remote_enable=1
+; xdebug.remote_host=127.0.0.1
+; xdebug.remote_port=9000
+; xdebug.remote_autostart=1
+
+; To check which Xdebug version you have:
+; php -v | grep Xdebug
+
+; To find your php.ini location:
+; php --ini
+
+; To verify Xdebug is loaded:
+; php -m | grep xdebug
+
+; To test Xdebug connection:
+; php scripts/test-connection.php
+
+; ===== DEVELOPMENT vs PRODUCTION =====
+
+; Development: Enable all features
+; xdebug.mode=debug,develop,coverage,profile
+
+; Production: DISABLE Xdebug completely
+; xdebug.mode=off
+; OR
+; zend_extension=none
+
+; ===== COMMON ISSUES =====
+
+; Issue: "Cannot connect to debugger"
+; Solution: Check firewall, verify port 9003 is open
+
+; Issue: "Breakpoints not hitting"
+; Solution: Check pathMappings in VS Code launch.json
+
+; Issue: "Slow performance"
+; Solution: Disable unused modes, reduce max_children/depth
+
+; Issue: "Out of memory"
+; Solution: Increase memory_limit in php.ini
+; memory_limit=512M

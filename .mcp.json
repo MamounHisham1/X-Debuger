@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "laravel-xdebug": {
+      "command": "php",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/servers/xdebug-mcp-server/src/server.php"
+      ],
+      "env": {
+        "XDEBUG_HOST": "127.0.0.1",
+        "XDEBUG_PORT": "9003",
+        "XDEBUG_TIMEOUT": "30"
+      }
+    }
+  }
+}

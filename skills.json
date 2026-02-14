@@ -1,0 +1,53 @@
+{
+  "name": "x-debuger",
+  "version": "1.0.0",
+  "description": "Laravel debugging skill with Xdebug MCP server integration for Claude Code. Features: breakpoint management, step-by-step control, variable inspection, and dd() capture.",
+  "author": "MamounHisham1",
+  "license": "MIT",
+  "repository": "https://github.com/MamounHisham1/X-Debuger",
+  "homepage": "https://github.com/MamounHisham1/X-Debuger#readme",
+  "bugs": "https://github.com/MamounHisham1/X-Debuger/issues",
+  "tags": [
+    "laravel",
+    "php",
+    "debugging",
+    "xdebug",
+    "mcp",
+    "vscode",
+    "ide",
+    "breakpoint",
+    "debugger"
+  ],
+  "keywords": [
+    "laravel debugging",
+    "xdebug integration",
+    "breakpoint management",
+    "step debugging",
+    "variable inspection",
+    "dd() capture",
+    "mcp server",
+    "php debugger"
+  ],
+  "capabilities": [
+    "breakpoint_management",
+    "step_control",
+    "variable_inspection",
+    "dump_capture",
+    "eloquent_formatting",
+    "queue_debugging"
+  ],
+  "requires": {
+    "php": ">=8.2",
+    "xdebug": ">=3.0",
+    "laravel": ">=10.0"
+  },
+  "installation": {
+    "method": "git",
+    "command": "npx skills add MamounHisham1/x-debuger"
+  },
+  "category": "debugging",
+  "icon": "🐛",
+  "claude_code": {
+    "min_version": "1.0.0"
+  }
+}

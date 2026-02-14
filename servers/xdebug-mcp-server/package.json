@@ -1,0 +1,19 @@
+{
+  "name": "laravel-xdebug-mcp-server",
+  "version": "1.0.0",
+  "description": "Xdebug MCP server for Laravel debugging",
+  "type": "library",
+  "require": {
+    "php": ">=8.2",
+    "ext-xml": "*",
+    "ext-sockets": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "LaravelXdebugMcp\\": "src/"
+    }
+  },
+  "bin": [
+    "src/server.php"
+  ]
+}

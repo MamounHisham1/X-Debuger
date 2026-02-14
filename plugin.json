@@ -1,0 +1,11 @@
+{
+  "name": "laravel-debugging",
+  "version": "1.0.0",
+  "description": "Laravel PHP debugging skill with Xdebug integration through MCP server",
+  "author": "Claude Code",
+  "license": "MIT",
+  "skills": [
+    "skills/laravel-debugging"
+  ],
+  "mcp": ".mcp.json"
+}
